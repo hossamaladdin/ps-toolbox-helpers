@@ -20,14 +20,20 @@ Tested on Windows 11 / Windows Server 2022. PowerShell 5.1+. Most scripts need t
 
 ## `Connect-VM.ps1`
 
-A simple picker for RDP'ing into a list of servers. Inventory is baked in — categorize by app, env, role, whatever you like — and the script:
+A WinForms picker for RDP'ing into a list of servers. Inventory is baked in — categorize by app, env, role, whatever you like — and the script:
 
-1. Shows an `Out-GridView` picker for the category.
-2. Shows an `Out-GridView` picker for the VM in that category.
+1. Shows a list-box picker for the category.
+2. Shows a list-box picker for the VM in that category, with a **Back** button to return to step 1.
 3. Stores creds in Windows Credential Manager (`cmdkey /generic:TERMSRV/<host>`) so the actual `mstsc.exe` window connects without a prompt.
-4. Falls back from FQDN to IP if DNS doesn't resolve.
+4. Uses the hardcoded FQDN per VM as the connection target, so the mstsc title is readable.
 
-Customize the `$vms` array and the `$userFor` map at the top of the file. Nothing else to configure.
+Picker UX:
+- **Double-click** a row to select.
+- **Enter** to select the highlighted row.
+- **Escape** to cancel/exit.
+- **Backspace** (or the Back button) on the second screen to return to the category picker.
+
+Customize the `$vms` array, the `$userFor` map, and `$pass` at the top of the file. Nothing else to configure.
 
 ```powershell
 # Run it directly
